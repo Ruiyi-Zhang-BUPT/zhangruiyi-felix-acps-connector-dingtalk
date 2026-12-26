@@ -1,0 +1,49 @@
+{
+  "schema": "acps-r-connector/v0.2",
+  "api_version": "acps-r-connector-api/v0.2",
+  "connector_id": "deerflow.dingtalk",
+  "version": "0.1.0",
+  "entrypoint": "acps_connector_dingtalk:CONNECTOR",
+  "provider_aic": "1.2.156.3088.1.1.34C2.478BDF.3GF546.0JU4",
+  "capabilities": [
+    {
+      "id": "deerflow.dingtalk.send_message",
+      "title": "钉钉群通知",
+      "description": "向已配置的钉钉自定义群机器人发送文本或 Markdown 消息（原 send_message 语义）。使用官方 webhook 的加签方式；不读取聊天、文档或日历。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "消息正文；text 与 markdown 均最多 2048 UTF-8 字节"
+          },
+          "message_type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "markdown"
+            ],
+            "default": "text",
+            "description": "消息类型，默认 text"
+          },
+          "title": {
+            "type": "string",
+            "default": "Notification",
+            "description": "markdown 标题（1-100 字符）；text 消息只校验不发送"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "allowed_purposes": [
+        "notify.group",
+        "alert.delivery"
+      ],
+      "max_data_class": "internal",
+      "allow_raw_sensitive": false,
+      "retention_days": 30
+    }
+  ]
+}
